@@ -1,0 +1,14 @@
+# Files excluded by user request
+CHECK.PY
+csv_converter.py
+segment_channel_wise.py
+Separate_Folder.py
+TARD_GCN_MODULE.py
+
+# Folders excluded by user request
+Existing Models/
+Subjects_Grouped_Data/
+
+# Standard Python ignores
+__pycache__/
+*.pyc
