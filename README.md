@@ -214,6 +214,117 @@ To prevent unstable joint gradient updates between the Transformer and GCN:
 
 ---
 
+
+---
+
+## 📈 Results & Performance
+
+The **Proposed Model (DMSA-AFB-GCN)** demonstrates a massive improvement over the baseline TTARDGCN across all configurations, essentially solving the cross-subject generalization bottleneck inherent in EEG analysis.
+
+### Overall Highlights
+* **Best Configuration:** Proposed Model on **ALL BANDS** with **3-second windows** (Intra-Subject).
+* **Peak Accuracy:** **95.79%** (F1-Score: 0.96)
+* **Cross-Subject Breakthrough:** Improved ALL BANDS Cross-Subject accuracy from **70.89% to 90.99%** (+20.1% leap).
+* **Frequency Dominance:** High-frequency bands (Gamma: 95.17%, Beta: 95.16%) vastly outperformed low-frequency bands, aligning with neuroscientific principles of emotional arousal.
+
+### Detailed Metrics by Frequency Band
+
+#### All Bands
+| Model | Segmentation | Evaluation | Accuracy | F1-Score | Precision | Sensitivity | Specificity | Kappa |
+|---|---|---|---|---|---|---|---|---|
+| Base | 3s | Cross | 70.89% | 0.68 | 0.73 | 0.68 | 0.41 | 0.37 |
+| Base | 5s | Cross | 70.61% | 0.67 | 0.73 | 0.67 | 0.40 | 0.37 |
+| Base | 7s | Cross | 66.14% | 0.60 | 0.70 | 0.62 | 0.26 | 0.26 |
+| Proposed | 3s | Cross | 90.99% | 0.91 | 0.91 | 0.90 | 0.86 | 0.81 |
+| Proposed | 5s | Cross | 85.29% | 0.85 | 0.86 | 0.84 | 0.75 | 0.70 |
+| Proposed | 7s | Cross | 83.16% | 0.82 | 0.84 | 0.82 | 0.71 | 0.65 |
+| Base | 3s | Intra | 87.64% | 0.87 | 0.88 | 0.87 | 0.80 | 0.74 |
+| Base | 5s | Intra | 83.99% | 0.83 | 0.84 | 0.83 | 0.72 | 0.66 |
+| Base | 7s | Intra | 83.61% | 0.83 | 0.84 | 0.83 | 0.71 | 0.66 |
+| Proposed | 3s | Intra | 95.79% | 0.96 | 0.96 | 0.96 | 0.93 | 0.91 |
+| Proposed | 5s | Intra | 92.95% | 0.93 | 0.93 | 0.92 | 0.87 | 0.85 |
+| Proposed | 7s | Intra | 92.35% | 0.92 | 0.93 | 0.92 | 0.85 | 0.84 |
+
+#### Gamma Band
+| Model | Segmentation | Evaluation | Accuracy | F1-Score | Precision | Sensitivity | Specificity | Kappa |
+|---|---|---|---|---|---|---|---|---|
+| Base | 3s | Cross | 70.12% | 0.67 | 0.72 | 0.67 | 0.40 | 0.36 |
+| Base | 5s | Cross | 64.24% | 0.56 | 0.69 | 0.59 | 0.21 | 0.20 |
+| Base | 7s | Cross | 59.52% | 0.46 | 0.64 | 0.54 | 0.09 | 0.08 |
+| Proposed | 3s | Cross | 91.80% | 0.92 | 0.92 | 0.91 | 0.87 | 0.83 |
+| Proposed | 5s | Cross | 86.35% | 0.86 | 0.86 | 0.86 | 0.78 | 0.72 |
+| Proposed | 7s | Cross | 86.78% | 0.86 | 0.87 | 0.86 | 0.78 | 0.73 |
+| Base | 3s | Intra | 86.55% | 0.86 | 0.87 | 0.86 | 0.79 | 0.72 |
+| Base | 5s | Intra | 82.56% | 0.81 | 0.83 | 0.81 | 0.68 | 0.63 |
+| Base | 7s | Intra | 80.64% | 0.79 | 0.82 | 0.79 | 0.64 | 0.59 |
+| Proposed | 3s | Intra | 95.17% | 0.95 | 0.95 | 0.95 | 0.92 | 0.90 |
+| Proposed | 5s | Intra | 91.95% | 0.92 | 0.92 | 0.91 | 0.86 | 0.83 |
+| Proposed | 7s | Intra | 91.11% | 0.91 | 0.91 | 0.91 | 0.84 | 0.82 |
+
+#### Beta Band
+| Model | Segmentation | Evaluation | Accuracy | F1-Score | Precision | Sensitivity | Specificity | Kappa |
+|---|---|---|---|---|---|---|---|---|
+| Base | 3s | Cross | 70.95% | 0.68 | 0.73 | 0.68 | 0.42 | 0.38 |
+| Base | 5s | Cross | 68.63% | 0.64 | 0.72 | 0.65 | 0.34 | 0.32 |
+| Base | 7s | Cross | 66.92% | 0.61 | 0.71 | 0.63 | 0.29 | 0.28 |
+| Proposed | 3s | Cross | 90.23% | 0.90 | 0.90 | 0.90 | 0.85 | 0.80 |
+| Proposed | 5s | Cross | 84.59% | 0.84 | 0.85 | 0.84 | 0.75 | 0.68 |
+| Proposed | 7s | Cross | 82.00% | 0.81 | 0.82 | 0.81 | 0.68 | 0.63 |
+| Base | 3s | Intra | 85.99% | 0.85 | 0.86 | 0.85 | 0.79 | 0.71 |
+| Base | 5s | Intra | 82.53% | 0.82 | 0.83 | 0.81 | 0.70 | 0.63 |
+| Base | 7s | Intra | 82.88% | 0.82 | 0.84 | 0.82 | 0.70 | 0.64 |
+| Proposed | 3s | Intra | 95.16% | 0.95 | 0.95 | 0.95 | 0.92 | 0.90 |
+| Proposed | 5s | Intra | 91.24% | 0.91 | 0.92 | 0.91 | 0.85 | 0.82 |
+| Proposed | 7s | Intra | 92.92% | 0.93 | 0.94 | 0.92 | 0.87 | 0.85 |
+
+#### Alpha Band
+| Model | Segmentation | Evaluation | Accuracy | F1-Score | Precision | Sensitivity | Specificity | Kappa |
+|---|---|---|---|---|---|---|---|---|
+| Base | 3s | Cross | 62.49% | 0.53 | 0.67 | 0.57 | 0.17 | 0.16 |
+| Base | 5s | Cross | 60.89% | 0.49 | 0.67 | 0.55 | 0.11 | 0.12 |
+| Base | 7s | Cross | 60.14% | 0.46 | 0.68 | 0.54 | 0.08 | 0.09 |
+| Proposed | 5s | Cross | 70.07% | 0.66 | 0.72 | 0.67 | 0.39 | 0.36 |
+| Proposed | 7s | Cross | 72.41% | 0.70 | 0.75 | 0.70 | 0.45 | 0.41 |
+| Base | 3s | Intra | 73.82% | 0.72 | 0.75 | 0.71 | 0.49 | 0.44 |
+| Base | 5s | Intra | 72.57% | 0.70 | 0.74 | 0.70 | 0.47 | 0.41 |
+| Base | 7s | Intra | 73.06% | 0.70 | 0.76 | 0.70 | 0.45 | 0.42 |
+| Proposed | 3s | Intra | 83.67% | 0.83 | 0.84 | 0.82 | 0.71 | 0.66 |
+| Proposed | 5s | Intra | 82.49% | 0.81 | 0.84 | 0.81 | 0.67 | 0.63 |
+| Proposed | 7s | Intra | 81.83% | 0.80 | 0.84 | 0.80 | 0.64 | 0.62 |
+
+#### Theta Band
+| Model | Segmentation | Evaluation | Accuracy | F1-Score | Precision | Sensitivity | Specificity | Kappa |
+|---|---|---|---|---|---|---|---|---|
+| Base | 3s | Cross | 61.08% | 0.49 | 0.67 | 0.55 | 0.12 | 0.12 |
+| Base | 5s | Cross | 59.36% | 0.44 | 0.67 | 0.53 | 0.07 | 0.07 |
+| Base | 7s | Cross | 60.61% | 0.48 | 0.68 | 0.55 | 0.10 | 0.11 |
+| Proposed | 3s | Cross | 69.64% | 0.66 | 0.72 | 0.66 | 0.38 | 0.34 |
+| Proposed | 5s | Cross | 65.99% | 0.60 | 0.70 | 0.62 | 0.26 | 0.25 |
+| Proposed | 7s | Cross | 68.50% | 0.64 | 0.71 | 0.65 | 0.34 | 0.32 |
+| Base | 5s | Intra | 72.83% | 0.70 | 0.74 | 0.70 | 0.49 | 0.42 |
+| Base | 7s | Intra | 71.79% | 0.68 | 0.74 | 0.69 | 0.45 | 0.40 |
+| Proposed | 3s | Intra | 81.58% | 0.80 | 0.83 | 0.80 | 0.66 | 0.61 |
+| Proposed | 5s | Intra | 78.80% | 0.77 | 0.80 | 0.77 | 0.58 | 0.55 |
+| Proposed | 7s | Intra | 79.46% | 0.77 | 0.82 | 0.77 | 0.57 | 0.56 |
+
+#### Delta Band
+| Model | Segmentation | Evaluation | Accuracy | F1-Score | Precision | Sensitivity | Specificity | Kappa |
+|---|---|---|---|---|---|---|---|---|
+| Base | 3s | Cross | 61.41% | 0.50 | 0.68 | 0.56 | 0.13 | 0.13 |
+| Base | 5s | Cross | 58.94% | 0.43 | 0.67 | 0.53 | 0.06 | 0.06 |
+| Base | 7s | Cross | 59.18% | 0.43 | 0.69 | 0.53 | 0.06 | 0.07 |
+| Proposed | 3s | Cross | 70.48% | 0.67 | 0.73 | 0.67 | 0.39 | 0.36 |
+| Proposed | 5s | Cross | 66.30% | 0.60 | 0.70 | 0.62 | 0.27 | 0.26 |
+| Proposed | 7s | Cross | 66.80% | 0.61 | 0.71 | 0.63 | 0.28 | 0.27 |
+| Base | 5s | Intra | 70.74% | 0.66 | 0.74 | 0.67 | 0.40 | 0.36 |
+| Base | 7s | Intra | 70.62% | 0.65 | 0.74 | 0.67 | 0.37 | 0.36 |
+| Proposed | 3s | Intra | 80.72% | 0.79 | 0.82 | 0.79 | 0.64 | 0.59 |
+| Proposed | 5s | Intra | 77.37% | 0.75 | 0.79 | 0.75 | 0.57 | 0.52 |
+| Proposed | 7s | Intra | 78.58% | 0.76 | 0.81 | 0.76 | 0.55 | 0.54 |
+
+
+---
+
 ## 📂 Repository Structure
 
 ```text
